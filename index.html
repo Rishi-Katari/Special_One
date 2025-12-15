@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>System Message ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1a001a, #000);
+      color: #ffb3d9;
+      font-family: "Courier New", monospace;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .terminal {
+      width: 90%;
+      max-width: 720px;
+      background: #120012;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 25px rgba(255,105,180,0.3); }
+      50% { box-shadow: 0 0 45px rgba(255,105,180,0.6); }
+      100% { box-shadow: 0 0 25px rgba(255,105,180,0.3); }
+    }
+
+    .header {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+
+    .screen {
+      min-height: 240px;
+      font-size: 17px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .heart {
+      display: inline-block;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    button {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: black;
+      border: none;
+      padding: 12px 22px;
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,105,180,0.8);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="terminal">
+    <div class="header">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+
+    <div class="screen" id="screen">
+      Hey Cutie 💖
+    </div>
+
+    <button onclick="start()">Hit this button to hit Rishi 😄</button>
+  </div>
+
+  <script>
+    const messages = [
+      "\n$ Hacking your heart ...",
+      "\n$ Found Rishi in your heart ... OK",
+      "\n$ Saw the love you have for him ... SUCCESS",
+      "\n$ Punching Rishi right now ... DONE 😄",
+      "\n$ Hacked Successfully 🚀",
+      "\n\n>>> Love You Aishu ✨❤️<<<"
+    ];
+
+    let i = 0;
+
+    function start() {
+      document.querySelector("button").disabled = true;
+      typeMessage();
+    }
+
+    function typeMessage() {
+      if (i < messages.length) {
+        document.getElementById("screen").innerHTML += messages[i] + " <span class='heart'>💗</span>";
+        i++;
+        setTimeout(typeMessage, 700);
+      }
+    }
+  </script>
+</body>
+
+</html>
